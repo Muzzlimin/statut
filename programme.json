@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "notices": [
+    {
+      "at": "2026-12-14T07:00:00Z",
+      "notice": {
+        "id": "2026-12-14-prix-de-lancement",
+        "until": "2027-06-14T00:00:00Z",
+        "title": { "fr": "Prix de lancement", "en": "Launch prices" },
+        "message": {
+          "fr": "Pro est moins cher pendant le lancement : −33 % sur le mensuel, −10 % sur l’annuel. Abonne-toi maintenant : tu gardes ce prix tant que ton abonnement reste actif.",
+          "en": "Pro costs less during the launch: 33% off monthly, 10% off yearly. Subscribe now and keep this price as long as your subscription stays active."
+        }
+      }
+    }
+  ]
+}
