@@ -22,6 +22,8 @@ L'application le consulte d'elle-même : à l'ouverture, au retour dans l'app, e
 | :-: | --- | --- |
 | 🌐 | `index.html` | La page de statut publique, en français et en anglais. |
 | 🧾 | `status.json` | L'état actuel, lu par l'application et par la page. |
+| ⏰ | `programme.json` | Les annonces programmées, en attente de leur heure. |
+| 🤖 | `.github/workflows/annonces.yml` | Toutes les 10 minutes, publie dans `status.json` l'annonce dont l'heure est venue (GitHub peut prendre jusqu'à 15 à 30 minutes de retard). |
 | 🔗 | `CNAME` | L'adresse `status.muzzlimin.com`. |
 
 ### 🧭 Les informations publiées
