@@ -6,11 +6,50 @@
       "notice": {
         "id": "2026-12-14-prix-de-lancement",
         "until": "2027-06-14T00:00:00Z",
-        "title": { "fr": "Prix de lancement", "en": "Launch prices" },
+        "icon": "eid",
+        "title": {
+          "fr": "Prix de lancement",
+          "en": "Launch prices"
+        },
         "message": {
-          "fr": "Pro est moins cher pendant le lancement : −33 % sur le mensuel, −10 % sur l’annuel. Abonne-toi maintenant : tu gardes ce prix tant que ton abonnement reste actif.",
-          "en": "Pro costs less during the launch: 33% off monthly, 10% off yearly. Subscribe now and keep this price as long as your subscription stays active."
-        }
+          "fr": "Muzzlimin Pro est à prix réduit pendant le lancement.",
+          "en": "Muzzlimin Pro costs less during the launch."
+        },
+        "pages": [
+          {
+            "image": "https://status.muzzlimin.com/img/6266deca9af033bb.webp",
+            "title": {
+              "fr": "Prix de lancement",
+              "en": "Launch prices"
+            },
+            "message": {
+              "fr": "Muzzlimin Pro est à prix réduit\npendant le lancement.",
+              "en": "Muzzlimin Pro costs less\nduring the launch."
+            }
+          },
+          {
+            "image": "https://status.muzzlimin.com/img/223c9d4f9d7d5bc8.webp",
+            "title": {
+              "fr": "L’annuel, le meilleur choix",
+              "en": "Yearly is the best deal"
+            },
+            "message": {
+              "fr": "Un seul paiement par an,\net bien moins cher que 12 mois au mensuel.",
+              "en": "One payment a year,\nand far cheaper than 12 months of monthly."
+            }
+          },
+          {
+            "image": "https://status.muzzlimin.com/img/d52a985035b0a8f9.webp",
+            "title": {
+              "fr": "Ton prix est garanti",
+              "en": "Your price is locked in"
+            },
+            "message": {
+              "fr": "Le prix que tu prends aujourd’hui,\ntu le gardes tant que ton abonnement reste actif.",
+              "en": "Keep today’s price\nfor as long as your subscription stays active."
+            }
+          }
+        ]
       }
     }
   ]
