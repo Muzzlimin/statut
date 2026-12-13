@@ -57,7 +57,7 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
 .row:first-child { border-top: 0 }
 .row .s { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; white-space: nowrap }
 .note { background: rgba(217,38,69,.12); border: 1px solid rgba(217,38,69,.4); border-radius: 22px; padding: 18px 20px }
-.note b { display: block; font-weight: 600 }
+.note > b { display: block; font-weight: 600 }
 .foot { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; display: grid; gap: 8px }
 .foot a { color: var(--red-text); font-weight: 600 }
 /* Bouton de lien et pages en carrousel (décision du 17/11/2026, règles de l'app §28). */
@@ -69,8 +69,13 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
 .pages::-webkit-scrollbar { display: none }
 .page { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; text-align: center }
 .page img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; display: block; margin-bottom: 16px }
-.page b { font: 500 25px/1.2 var(--display); text-wrap: balance }
-.page span { color: var(--sub); font-size: 15px; line-height: 1.5; margin-top: 8px; min-height: 68px; text-wrap: pretty }
+.page > b { font: 500 25px/1.2 var(--display); text-wrap: balance }
+.page > span { color: var(--sub); font-size: 15px; line-height: 1.5; margin-top: 12px; min-height: 68px; text-wrap: pretty; align-self: stretch }
+/* Texte mis en forme (§28) : comme l'app, gras à l'encre, liste dans un encadré doux aux puces grises. */
+.md-p { display: block } .md-p b, .md-ul b { color: var(--ink); font-weight: 700 }
+.md-ul { margin: 14px 0 0; padding: 12px 16px 12px 30px; background: rgba(255,255,255,.06); border-radius: 16px; text-align: start; list-style: disc }
+.md-ul li + li { margin-top: 8px } .md-ul li::marker { color: var(--sub) }
+.md-p + .md-ul, .md-ul + .md-p { margin-top: 14px } .md-ul:first-child { margin-top: 0 }
 .xnav { margin-top: 14px; display: flex; align-items: center; justify-content: center }
 .xnav .arr { width: 44px; height: 44px; border: 0; background: transparent; color: var(--sub); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 }
 .xnav .arr:disabled { opacity: .3; cursor: default }
@@ -78,7 +83,7 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
 .dots button { width: 30px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 }
 .dots button i { width: 8px; height: 8px; border-radius: 4px; background: var(--line2); transition: width .25s, background .25s }
 .dots button[aria-current=true] i { width: 22px; background: var(--acc) }
-.link { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 25px; border: 1.5px solid var(--line2); color: var(--ink); text-decoration: none; font-size: 15.5px; font-weight: 600; box-sizing: border-box }
+.link { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 25px; border: 1.5px solid var(--line2); color: var(--ink); text-decoration: none; font-size: 15.5px; font-weight: 600; box-sizing: border-box }
 .link svg { color: var(--sub); flex: none }
 .xgap { height: 14px }
 .link:hover { border-color: var(--acc) }
@@ -149,6 +154,10 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
   // status.muzzlimin.com, en PNG, JPEG ou WebP ; image en échec : page en texte seul.
   const httpsUrl = v => { try { const u = new URL(String(v)); return u.protocol === 'https:' && u.hostname ? u.href : '' } catch { return '' } };
   const imgUrl = v => { const u = httpsUrl(v); return u && new URL(u).hostname === 'status.muzzlimin.com' && /\.(png|jpe?g|webp)$/i.test(new URL(u).pathname) ? u : '' };
+  // Gras, puces et retours à la ligne (status-text.mjs, mêmes règles que l'app) ;
+  // tant que le module n'est pas chargé, texte brut.
+  let TX = null;
+  const rich = (el, raw) => { if (TX) el.innerHTML = TX.toHtml(raw); else el.textContent = raw };
   function extras(o, kick) {
     const box = $('extra'), pages = $('pages'), dots = $('dots'), link = $('link');
     $('xkick').textContent = kick || '';
@@ -163,7 +172,7 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
       const c = document.createElement('article'); c.className = 'page';
       if (p.img) { const im = document.createElement('img'); im.src = p.img; im.alt = ''; im.loading = 'lazy'; im.onerror = () => im.remove(); c.append(im) }
       if (p.t) { const b = document.createElement('b'); b.textContent = p.t; c.append(b) }
-      if (p.m) { const sp = document.createElement('span'); sp.textContent = p.m; c.append(sp) }
+      if (p.m) { const sp = document.createElement('span'); rich(sp, p.m); c.append(sp) }
       pages.append(c);
       if (list.length > 1) { const d = document.createElement('button'); d.type = 'button'; d.innerHTML = '<i></i>'; d.setAttribute('aria-label', T[lang].page + ' ' + (i + 1) + ' / ' + list.length); d.setAttribute('aria-current', String(i === 0)); d.onclick = () => c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); dots.append(d) }
     });
@@ -185,7 +194,7 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
     const conf = { ok: ['var(--green)', L.ok, L.okT, L.okM, icon.ok], now: ['var(--amber)', L.now, L.nowT, pick(m.message) || L.def, icon.tool],
       soon: ['var(--blue)', L.soon, L.soonT, pick(m.message) || L.def, icon.cal], block: ['var(--red-text)', L.block, L.blockT, pick(m.message) || L.def, icon.clock],
       unknown: ['var(--sub)', L.unknown, L.unknownT, L.unknownM, icon.q] }[s];
-    $('pill').style.color = conf[0]; document.documentElement.style.setProperty('--glow', { ok: 'rgba(92,201,142,.16)', now: 'rgba(232,162,74,.20)', soon: 'rgba(126,166,230,.18)', block: 'rgba(217,38,69,.24)', unknown: 'rgba(168,160,149,.12)' }[s]); $('pillT').textContent = conf[1]; $('title').textContent = conf[2]; $('msg').textContent = conf[3]; $('badge').innerHTML = conf[4];
+    $('pill').style.color = conf[0]; document.documentElement.style.setProperty('--glow', { ok: 'rgba(92,201,142,.16)', now: 'rgba(232,162,74,.20)', soon: 'rgba(126,166,230,.18)', block: 'rgba(217,38,69,.24)', unknown: 'rgba(168,160,149,.12)' }[s]); $('pillT').textContent = conf[1]; $('title').textContent = conf[2]; rich($('msg'), conf[3]); $('badge').innerHTML = conf[4];
     if (s === 'now' && m.until) $('pillT').textContent = L.now + ' · ' + L.until + ' ' + fmt(m.until, true);
     if (s === 'block' && m.until) $('pillT').textContent = L.block + ' · ' + L.until + ' ' + fmt(m.until, true);
     if (s === 'soon') $('pillT').textContent = L.soon + ' · ' + fmt(m.from, true) + (m.until ? ' – ' + fmt(m.until) : '');
@@ -200,11 +209,13 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
     for (const [k, name] of L.svc) { const [col, t] = status(k); const r = document.createElement('div'); r.className = 'row'; const a = document.createElement('span'); a.textContent = name; const b = document.createElement('span'); b.className = 's'; b.style.color = col; b.innerHTML = '<span class="dot"></span>'; b.append(t); r.append(a, b); $('list').append(r) }
     const n = data && data.notice; const live = n && (!n.until || new Date(n.until) > Date.now()) && (pick(n.title) || pick(n.message));
     const nPages = n && Array.isArray(n.pages) && n.pages.length;
-    $('notice').hidden = !live; if (live) { $('nT').textContent = pick(n.title); $('nM').textContent = pick(n.message) }
+    $('notice').hidden = !live; if (live) { $('nT').textContent = pick(n.title); rich($('nM'), pick(n.message)) }
     // Pages et lien : ceux de la maintenance en cours ou prévue, sinon ceux de l'annonce.
     const noticeOn = n && (!n.until || new Date(n.until) > Date.now()) && (live || nPages);
     const inMaint = s === 'now' || s === 'soon' || s === 'block';
-    extras(inMaint ? m : noticeOn ? n : null, inMaint ? L.kM : L.kN);
+    // Petit titre de l'annonce (notice.kicker, 24 caractères au plus), sinon « Quoi de neuf ».
+    const kicker = n && n.kicker && TX ? TX.kickerText(pick(n.kicker)) : null;
+    extras(inMaint ? m : noticeOn ? n : null, inMaint ? L.kM : kicker || L.kN);
     $('upd').textContent = L.checked + ' ' + fmt(new Date().toISOString());
     $('help').textContent = L.help;
   }
@@ -214,6 +225,7 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; render() };
   const sky = $('stars'); for (let i = 0; i < 70; i++) { const st = document.createElement('span'); const z = 1 + Math.floor(Math.random() * 3); st.className = 'st'; st.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-delay:${(Math.random() * 3).toFixed(2)}s`; sky.appendChild(st) }
+  import('./status-text.mjs').then(m => { TX = m; render() }).catch(() => {});
   // Aperçu dans la console : la page affiche l'état que la console lui envoie, sans rien lire en ligne.
   const apercu = new URLSearchParams(location.search).has('apercu') && window.parent !== window;
   if (apercu) {
