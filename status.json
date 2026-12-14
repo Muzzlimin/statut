@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T01:10:00Z",
+  "updated_at": "2026-12-14T08:31:21Z",
   "maintenance": {
     "active": false,
     "blocking": false
@@ -14,49 +14,49 @@
     "android": "1.0.0"
   },
   "notice": {
-    "id": "2026-11-18-quoi-de-neuf",
-    "until": "2026-11-19T18:54:00Z",
+    "id": "2026-12-14-prix-de-lancement",
+    "until": "2027-06-14T00:00:00Z",
+    "icon": "eid",
     "title": {
-      "fr": "Quoi de neuf",
-      "en": "What’s new",
-      "ar": "ما الجديد",
-      "es": "Novedades",
-      "tr": "Yenilikler",
-      "id": "Apa yang baru",
-      "de": "Neuigkeiten"
+      "fr": "Prix de lancement",
+      "en": "Launch prices"
     },
     "message": {
-      "fr": "Muzzlimin s’améliore : découvre les nouveautés de cette version.",
-      "en": "Muzzlimin keeps getting better: discover what’s new in this version.",
-      "ar": "Muzzlimin يتحسّن باستمرار: اكتشف الجديد في هذا الإصدار.",
-      "es": "Muzzlimin sigue mejorando: descubre las novedades de esta versión.",
-      "tr": "Muzzlimin gelişmeye devam ediyor: bu sürümdeki yenilikleri keşfet.",
-      "id": "Muzzlimin terus berkembang: temukan hal baru di versi ini.",
-      "de": "Muzzlimin wird immer besser: Entdecke die Neuerungen dieser Version."
-    },
-    "link": {
-      "label": {
-        "fr": "Voir"
-      },
-      "url": "https://www.muzzlimin.com"
+      "fr": "Muzzlimin Pro est à prix réduit pendant le lancement.",
+      "en": "Muzzlimin Pro costs less during the launch."
     },
     "pages": [
       {
-        "image": "https://status.muzzlimin.com/img/b199b4e025ec02bd.png",
+        "image": "https://status.muzzlimin.com/img/6266deca9af033bb.webp",
         "title": {
-          "fr": "Nouvelles images"
+          "fr": "Prix de lancement",
+          "en": "Launch prices"
         },
         "message": {
-          "fr": "Mieux comprendre ses textes\npas à pas et sans contraintes"
+          "fr": "Muzzlimin Pro est à prix réduit\npendant le lancement.",
+          "en": "Muzzlimin Pro costs less\nduring the launch."
         }
       },
       {
-        "image": "https://status.muzzlimin.com/img/a1f5feea0e512e9a.webp",
+        "image": "https://status.muzzlimin.com/img/223c9d4f9d7d5bc8.webp",
         "title": {
-          "fr": "Nouveaux Jeux"
+          "fr": "L’annuel, le meilleur choix",
+          "en": "Yearly is the best deal"
         },
         "message": {
-          "fr": "Cartes améliorés, conjugaisons, sprint ..."
+          "fr": "Un seul paiement par an,\net bien moins cher que 12 mois au mensuel.",
+          "en": "One payment a year,\nand far cheaper than 12 months of monthly."
+        }
+      },
+      {
+        "image": "https://status.muzzlimin.com/img/d52a985035b0a8f9.webp",
+        "title": {
+          "fr": "Ton prix est garanti",
+          "en": "Your price is locked in"
+        },
+        "message": {
+          "fr": "Le prix que tu prends aujourd’hui,\ntu le gardes tant que ton abonnement reste actif.",
+          "en": "Keep today’s price\nfor as long as your subscription stays active."
         }
       }
     ]
