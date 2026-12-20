@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T17:38:32Z",
+  "updated_at": "2026-12-20T17:44:31Z",
   "maintenance": {
     "active": false,
     "blocking": false
@@ -14,16 +14,20 @@
     "android": "1.0.0"
   },
   "notice": {
-    "id": "2026-12-20-version-1-0-5",
+    "id": "2026-12-20-version-1-0-5-pages",
     "until": "2027-01-20T00:00:00Z",
     "icon": "news",
+    "kicker": {
+      "fr": "Nouvelle version",
+      "en": "New version"
+    },
     "title": {
       "fr": "Nouvelle version disponible",
       "en": "New version available"
     },
     "message": {
-      "fr": "Une mise à jour (non obligatoire) t'attend sur l'App Store et Google Play :\n• Tu ne sais pas encore lire l'arabe ? Le premier bloc commence par l'alphabet, pas à pas.\n• « À propos de la sourate » : thèmes et résumé de chaque sourate.\n• Le temps passé à lire le Coran compte pour ta série.\n• Nombreuses corrections et finitions.",
-      "en": "An update (not required) is waiting for you on the App Store and Google Play:\n• Can't read Arabic yet? The first block starts with the alphabet, step by step.\n• \"About this surah\": themes and a summary of every surah.\n• Time spent reading the Quran now counts towards your streak.\n• Many fixes and refinements."
+      "fr": "La Muzz Island, le résumé de chaque sourate, et plus encore. Mise à jour non obligatoire.",
+      "en": "The Muzz Island, a summary of every surah, and more. Update not required."
     },
     "link": {
       "label": {
@@ -31,6 +35,41 @@
         "en": "Update"
       },
       "url": "https://muzzlimin.com/get"
-    }
+    },
+    "pages": [
+      {
+        "image": "https://status.muzzlimin.com/img/dbe120e1eaf339af.webp",
+        "title": {
+          "fr": "Ta Muzz Island",
+          "en": "Your Muzz Island"
+        },
+        "message": {
+          "fr": "En haut de l'Accueil : ta série et ta flamme qui grandit.\nTouche-la pour voir ta semaine et choisir ton accueil.\nLire le Coran compte aussi pour ta série.",
+          "en": "At the top of Home: your streak and a flame that grows.\nTap it to see your week and choose your home screen.\nReading the Quran now counts towards your streak too."
+        }
+      },
+      {
+        "image": "https://status.muzzlimin.com/img/d9eb6fadfd156e55.webp",
+        "title": {
+          "fr": "Le résumé de chaque sourate",
+          "en": "A summary of every surah"
+        },
+        "message": {
+          "fr": "Dans le lecteur, « À propos de la sourate » :\nses thèmes et son résumé, passage par passage.",
+          "en": "In the reader, \"About this surah\":\nits themes and a summary, passage by passage."
+        }
+      },
+      {
+        "image": "https://status.muzzlimin.com/img/f92976efe293b9a2.webp",
+        "title": {
+          "fr": "Cours et carnet, plus simples",
+          "en": "Simpler Course and Notebook"
+        },
+        "message": {
+          "fr": "Un Cours plus clair, un carnet plus simple.\nTu ne lis pas encore l'arabe ? Le premier bloc commence par l'alphabet.\nEt de nombreuses corrections.",
+          "en": "A clearer Course, a simpler Notebook.\nCan't read Arabic yet? The first block starts with the alphabet.\nAnd many fixes."
+        }
+      }
+    ]
   }
 }
