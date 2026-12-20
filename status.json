@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T17:44:31Z",
+  "updated_at": "2026-12-20T17:50:15Z",
   "maintenance": {
     "active": false,
     "blocking": false
@@ -26,8 +26,8 @@
       "en": "New version available"
     },
     "message": {
-      "fr": "La Muzz Island, le résumé de chaque sourate, et plus encore. Mise à jour non obligatoire.",
-      "en": "The Muzz Island, a summary of every surah, and more. Update not required."
+      "fr": "Ta flamme, le résumé de chaque sourate, et plus encore. Mise à jour non obligatoire.",
+      "en": "Your flame, a summary of every surah, and more. Update not required."
     },
     "link": {
       "label": {
@@ -40,11 +40,11 @@
       {
         "image": "https://status.muzzlimin.com/img/dbe120e1eaf339af.webp",
         "title": {
-          "fr": "Ta Muzz Island",
-          "en": "Your Muzz Island"
+          "fr": "Ta flamme",
+          "en": "Your flame"
         },
         "message": {
-          "fr": "En haut de l'Accueil : ta série et ta flamme qui grandit.\nTouche-la pour voir ta semaine et choisir ton accueil.\nLire le Coran compte aussi pour ta série.",
+          "fr": "En haut de l'Accueil : ta série de jours et ta flamme qui grandit.\nTouche-la pour voir ta semaine et choisir ton accueil.\nLire le Coran compte aussi pour ta série.",
           "en": "At the top of Home: your streak and a flame that grows.\nTap it to see your week and choose your home screen.\nReading the Quran now counts towards your streak too."
         }
       },
