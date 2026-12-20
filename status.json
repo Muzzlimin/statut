@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T08:19:54Z",
+  "updated_at": "2026-12-20T17:38:32Z",
   "maintenance": {
     "active": false,
     "blocking": false
@@ -12,5 +12,25 @@
   "recommended_version": {
     "ios": "1.0.1",
     "android": "1.0.0"
+  },
+  "notice": {
+    "id": "2026-12-20-version-1-0-5",
+    "until": "2027-01-20T00:00:00Z",
+    "icon": "news",
+    "title": {
+      "fr": "Nouvelle version disponible",
+      "en": "New version available"
+    },
+    "message": {
+      "fr": "Une mise à jour (non obligatoire) t'attend sur l'App Store et Google Play :\n• Tu ne sais pas encore lire l'arabe ? Le premier bloc commence par l'alphabet, pas à pas.\n• « À propos de la sourate » : thèmes et résumé de chaque sourate.\n• Le temps passé à lire le Coran compte pour ta série.\n• Nombreuses corrections et finitions.",
+      "en": "An update (not required) is waiting for you on the App Store and Google Play:\n• Can't read Arabic yet? The first block starts with the alphabet, step by step.\n• \"About this surah\": themes and a summary of every surah.\n• Time spent reading the Quran now counts towards your streak.\n• Many fixes and refinements."
+    },
+    "link": {
+      "label": {
+        "fr": "Mettre à jour",
+        "en": "Update"
+      },
+      "url": "https://muzzlimin.com/get"
+    }
   }
 }
