@@ -5,117 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Statut de Muzzlimin</title>
 <meta name="description" content="Muzzlimin fonctionne-t-il en ce moment ? Maintenance, incidents et annonces.">
+<meta name="theme-color" content="#8E1430">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap">
-<style>
-/* Style du site muzzlimin.com, version F (planches `SiteF-*`) : nuit, rouge, étoiles, halo.
-   La fenêtre en arc de l'app reste : son ciel dit l'état, le halo prend la couleur de l'état. */
-:root {
-  --bg: #0C0B10; --card: #17151C; --line: rgba(255,255,255,.10); --line2: rgba(255,255,255,.18);
-  --ink: #F5F1EA; --soft-ink: #D8D2C8; --sub: #A8A095; --mute: #6F675E;
-  --acc: #D92645; --red-text: #FF9098; --amber: #E8A24A; --green: #5CC98E; --blue: #7EA6E6;
-  --night1: #14203A; --night2: #2A3C63; --moon: #F2E6C8; --glow: rgba(217,38,69,.22);
-  --ui: "Lato", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Space Grotesk", "Geist", system-ui, sans-serif;
-  --ease: cubic-bezier(.2,.9,.3,1);
-  color-scheme: dark;
-}
-* { box-sizing: border-box }
-[hidden] { display: none !important }
-html, body { margin: 0; background: var(--bg) }
-body { color: var(--ink); font: 16px/1.55 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  padding-top: env(safe-area-inset-top, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0 }
-.sky .st { position: absolute; border-radius: 50%; background: #F3ECE0; animation: twk 3s ease-in-out infinite }
-.sky .halo { position: absolute; left: 50%; top: -120px; width: 760px; height: 760px; margin-left: -380px; border-radius: 50%; background: radial-gradient(circle, var(--glow), rgba(12,11,16,0) 62%); animation: brth 4s ease-in-out infinite; transition: background .6s }
-main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding-block: 20px 48px; display: grid; gap: 18px }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit }
-.logo { width: 34px; height: 34px; border-radius: 9px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.16) }
-.word { font-family: "Space Grotesk", Geist, system-ui, sans-serif; font-weight: 600; font-size: 25px; line-height: 1; letter-spacing: -.02em }
-.langs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 20px; border: 1px solid var(--line2) }
-.langs button { min-height: 38px; min-width: 44px; padding: 0 12px; border-radius: 17px; border: 0; cursor: pointer; background: transparent; color: var(--sub); font: 600 13.5px var(--ui); transition: background .25s, color .25s }
-.langs button[aria-pressed=true] { background: var(--ink); color: #12100E }
-.hero { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 34px 0 8px }
-.kick { font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--acc); text-transform: uppercase }
-.art { position: relative; width: 150px; height: 160px; display: flex; justify-content: center; animation: pop .7s var(--ease) both }
-.win { position: relative; width: 104px; height: 144px; border-radius: 52px 52px 12px 12px; background: linear-gradient(180deg, var(--night1), var(--night2)); overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 0 60px var(--glow) }
-.win .moon { position: absolute; left: 56px; top: 22px; width: 24px; height: 24px; border-radius: 12px; box-shadow: -6px 3px 0 0 var(--moon) }
-.win .st { position: absolute; width: 3px; height: 3px; border-radius: 2px; background: var(--moon); animation: twk 2.6s ease-in-out infinite }
-.badge { position: absolute; left: 50%; top: 106px; margin-left: 18px; width: 50px; height: 50px; border-radius: 25px; background: var(--card); border: 1px solid var(--line2); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0,0,0,.4) }
-h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 0; text-wrap: balance }
-.msg { color: var(--soft-ink); max-width: 30em; margin: 0; font-size: 16.5px; line-height: 1.5 }
-.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 16px; border-radius: 18px; text-wrap: balance; background: rgba(255,255,255,.06); border: 1px solid var(--line2); font-weight: 600; font-size: 14px }
-.dot { width: 9px; height: 9px; border-radius: 5px; background: currentColor; flex: none }
-.pill .dot { animation: ping 2.2s ease-out infinite }
-.list { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 8px 22px; transition: border-color .25s, box-shadow .25s }
-.list:hover { border-color: rgba(217,38,69,.6); box-shadow: 0 0 40px rgba(217,38,69,.14) }
-.row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line) }
-.row:first-child { border-top: 0 }
-.row .s { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; white-space: nowrap }
-.note { background: rgba(217,38,69,.12); border: 1px solid rgba(217,38,69,.4); border-radius: 22px; padding: 18px 20px }
-.note > b { display: block; font-weight: 600 }
-.foot { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; display: grid; gap: 8px }
-.foot a { color: var(--red-text); font-weight: 600 }
-/* Bouton de lien et pages en carrousel (décision du 17/11/2026, règles de l'app §28). */
-/* Même carte que la fenêtre de l'app (maquette Statut-carrousel, 18/11) : surtitre rouge, pages
-   qui glissent, flèches et points, bouton de lien sur toute la largeur. */
-.extra { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 32px; padding: 24px 24px 22px; max-width: 460px; width: 100%; margin: 0 auto; box-sizing: border-box }
-.xkick { height: 44px; display: flex; align-items: center; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-text) }
-.pages { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none }
-.pages::-webkit-scrollbar { display: none }
-.page { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; text-align: center }
-.page img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; display: block; margin-bottom: 16px }
-.page > b { font: 500 25px/1.2 var(--display); text-wrap: balance }
-.page > span { color: var(--sub); font-size: 15px; line-height: 1.5; margin-top: 12px; min-height: 68px; text-wrap: pretty; align-self: stretch }
-/* Texte mis en forme (§28) : comme l'app, gras à l'encre, liste dans un encadré doux aux puces grises. */
-.md-p { display: block } .md-p b, .md-ul b { color: var(--ink); font-weight: 700 }
-.md-ul { margin: 14px 0 0; padding: 12px 16px 12px 30px; background: rgba(255,255,255,.06); border-radius: 16px; text-align: start; list-style: disc }
-.md-ul li + li { margin-top: 8px } .md-ul li::marker { color: var(--sub) }
-.md-p + .md-ul, .md-ul + .md-p { margin-top: 14px } .md-ul:first-child { margin-top: 0 }
-.xnav { margin-top: 14px; display: flex; align-items: center; justify-content: center }
-.xnav .arr { width: 44px; height: 44px; border: 0; background: transparent; color: var(--sub); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 }
-.xnav .arr:disabled { opacity: .3; cursor: default }
-.dots { display: flex; justify-content: center }
-.dots button { width: 30px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 }
-.dots button i { width: 8px; height: 8px; border-radius: 4px; background: var(--line2); transition: width .25s, background .25s }
-.dots button[aria-current=true] i { width: 22px; background: var(--acc) }
-.link { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 25px; border: 1.5px solid var(--line2); color: var(--ink); text-decoration: none; font-size: 15.5px; font-weight: 600; box-sizing: border-box }
-.link svg { color: var(--sub); flex: none }
-.xgap { height: 14px }
-.link:hover { border-color: var(--acc) }
-.rise { animation: rs .8s var(--ease) both }
-.d1 { animation-delay: .08s } .d2 { animation-delay: .16s } .d3 { animation-delay: .24s }
-@keyframes rs { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: none } }
-@keyframes pop { 0% { transform: scale(.7); opacity: 0 } 70% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
-@keyframes twk { 0%, 100% { opacity: .2 } 50% { opacity: 1 } }
-@keyframes brth { 0%, 100% { opacity: .55 } 50% { opacity: .95 } }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 currentColor } 70%, 100% { box-shadow: 0 0 0 7px transparent } }
-:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px }
-@media (max-width: 420px) { h1 { font-size: 38px } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
-</style>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="halo"></div><div id="stars"></div></div>
-<main>
-  <div class="top rise"><a class="brand" href="https://muzzlimin.com" aria-label="Muzzlimin"><img class="logo" src="logo.svg" alt="" width="34" height="34"><span class="word">Muzzlimin</span></a>
-    <div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
-  <section class="hero" aria-live="polite">
-    <div class="kick rise" id="kick"></div>
-    <div class="art" aria-hidden="true"><div class="win"><span class="moon"></span><span class="st" style="left:18px;top:30px"></span><span class="st" style="left:62px;top:56px;animation-delay:.8s"></span><span class="st" style="left:28px;top:74px;animation-delay:1.6s"></span></div><span class="badge" id="badge"></span></div>
-    <span class="pill rise d1" id="pill"><span class="dot"></span><span id="pillT"></span></span>
-    <h1 class="rise d1" id="title"></h1>
-    <p class="msg rise d2" id="msg"></p>
-  </section>
-  <section class="list rise d3" aria-label="Services" id="list"></section>
-  <section class="extra" id="extra" hidden aria-label=""><div class="xkick" id="xkick"></div><div class="pages" id="pages"></div><div class="xnav" id="xnav"><button type="button" class="arr" id="xprev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div class="dots" id="dots"></div><button type="button" class="arr" id="xnext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="xgap" id="xgap"></div><a class="link" id="link" target="_blank" rel="noopener" hidden></a></section>
-  <section class="note" id="notice" hidden><b id="nT"></b><span id="nM" style="color: var(--sub)"></span></section>
-  <footer class="foot"><span id="upd"></span><span><span id="help"></span> <a href="mailto:maintenance@muzzlimin.com">maintenance@muzzlimin.com</a></span><span style="color: var(--mute)">© 2026 Muzzlimin</span></footer>
-</main>
+<header class="hero in">
+  <div class="wrap top"><a class="brand" href="https://muzzlimin.com"><img src="logo.svg" alt="" width="34" height="34"><span>Muzzlimin</span></a>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <div class="wrap say" aria-live="polite"><div><span class="pill" id="pill"><span class="dot"></span><span id="pillT"></span></span><h1 id="title"></h1><div class="msg" id="msg"></div></div><div class="seal" id="badge" aria-hidden="true"></div></div>
+</header>
+<main class="sheet"><div class="wrap">
+  <section class="card list" aria-label="Services" id="list"></section>
+  <section class="extra card" id="extra" hidden aria-label=""><div class="xkick" id="xkick"></div><div class="pages" id="pages"></div><div class="xnav" id="xnav"><button type="button" class="arr" id="xprev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div class="dots" id="dots"></div><button type="button" class="arr" id="xnext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="xgap" id="xgap"></div><a class="link" id="link" target="_blank" rel="noopener" hidden></a></section>
+  <section class="card note" id="notice" hidden><b id="nT"></b><div id="nM"></div></section>
+  <div class="info"><span id="upd"></span><span><span id="help"></span> <a href="mailto:maintenance@muzzlimin.com">maintenance@muzzlimin.com</a></span></div>
+</div></main>
+<div class="foot" data-only="fr"><footer class="wrap"><a class="brand" href="https://muzzlimin.com/"><img src="logo.svg" width="34" height="34" alt=""><span>Muzzlimin</span></a><div class="social"><a href="https://www.youtube.com/@Anonymuzz_" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg>YouTube</a><a href="https://www.instagram.com/muzzlimin_/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></svg>Instagram</a><a href="https://whatsapp.com/channel/0029VbDKULSHltYHheEmMa0T" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a><a href="mailto:maintenance@muzzlimin.com"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3.4"/><path d="M3 7l9 6.4L21 7"/></g></svg>Contact</a></div><nav aria-label="Pied de page"><a href="https://accompagnement.muzzlimin.com">Accompagnement</a><a href="https://status.muzzlimin.com">État des services</a><a href="https://muzzlimin.com/confidentialite/">Confidentialité</a><a href="https://muzzlimin.com/conditions/">Conditions</a><a href="https://muzzlimin.com/mentions-legales/">Mentions légales</a><a href="https://compte.muzzlimin.com/supprimer">Supprimer mon compte</a></nav><p>© 2026 Muzzlimin</p></footer></div>
+<div class="foot" data-only="en" hidden><footer class="wrap"><a class="brand" href="https://muzzlimin.com/en/"><img src="logo.svg" width="34" height="34" alt=""><span>Muzzlimin</span></a><div class="social"><a href="https://www.youtube.com/@Anonymuzz_" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg>YouTube</a><a href="https://www.instagram.com/muzzlimin_/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></svg>Instagram</a><a href="https://whatsapp.com/channel/0029VbDKULSHltYHheEmMa0T" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a><a href="mailto:maintenance@muzzlimin.com"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3.4"/><path d="M3 7l9 6.4L21 7"/></g></svg>Contact</a></div><nav aria-label="Footer"><a href="https://accompagnement.muzzlimin.com">Coaching</a><a href="https://status.muzzlimin.com">Service status</a><a href="https://muzzlimin.com/confidentialite/?lang=en">Privacy</a><a href="https://muzzlimin.com/conditions/?lang=en">Terms</a><a href="https://muzzlimin.com/mentions-legales/?lang=en">Legal notice</a><a href="https://compte.muzzlimin.com/supprimer">Delete my account</a></nav><p>© 2026 Muzzlimin</p></footer></div>
 <script>
 (() => {
   const T = {
@@ -136,11 +47,11 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
   const fmt = (iso, withDay) => { const d = new Date(iso); if (isNaN(d)) return ''; const loc = lang === 'fr' ? 'fr-FR' : 'en-GB'; const t = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }); return withDay && d.toDateString() !== new Date().toDateString() ? d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + t : t };
   const pick = o => o ? ((o[lang] || '').trim() || (o.en || '').trim() || (o.fr || '').trim()) : '';
   const icon = {
-    ok: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5CC98E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
-    tool: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8A24A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
-    cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EA6E6" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
-    clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9098" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
-    q: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8A095" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 16h.01M10 10a2 2 0 1 1 3 1.7c-.7.4-1 .9-1 1.6"/></svg>' };
+    ok: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+    tool: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+    cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+    clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+    q: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 16h.01M10 10a2 2 0 1 1 3 1.7c-.7.4-1 .9-1 1.6"/></svg>' };
 
   function state() {
     if (failed || !data) return 'unknown';
@@ -188,20 +99,20 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
     if (hasLink) { link.href = url; link.textContent = label; link.insertAdjacentHTML('beforeend', '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>') }
   }
   function render() {
-    const L = T[lang]; document.documentElement.lang = lang; $('kick').textContent = L.kick;
+    const L = T[lang]; document.documentElement.lang = lang; document.title = L.kick + ' · Muzzlimin'; for (const f of document.querySelectorAll('[data-only]')) f.hidden = f.dataset.only !== lang;
     for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     const s = state(), m = (data && data.maintenance) || {};
     const conf = { ok: ['var(--green)', L.ok, L.okT, L.okM, icon.ok], now: ['var(--amber)', L.now, L.nowT, pick(m.message) || L.def, icon.tool],
-      soon: ['var(--blue)', L.soon, L.soonT, pick(m.message) || L.def, icon.cal], block: ['var(--red-text)', L.block, L.blockT, pick(m.message) || L.def, icon.clock],
-      unknown: ['var(--sub)', L.unknown, L.unknownT, L.unknownM, icon.q] }[s];
-    $('pill').style.color = conf[0]; document.documentElement.style.setProperty('--glow', { ok: 'rgba(92,201,142,.16)', now: 'rgba(232,162,74,.20)', soon: 'rgba(126,166,230,.18)', block: 'rgba(217,38,69,.24)', unknown: 'rgba(168,160,149,.12)' }[s]); $('pillT').textContent = conf[1]; $('title').textContent = conf[2]; rich($('msg'), conf[3]); $('badge').innerHTML = conf[4];
+      soon: ['var(--blue)', L.soon, L.soonT, pick(m.message) || L.def, icon.cal], block: ['var(--alert)', L.block, L.blockT, pick(m.message) || L.def, icon.clock],
+      unknown: ['var(--none)', L.unknown, L.unknownT, L.unknownM, icon.q] }[s];
+    $('pill').style.color = conf[0]; document.documentElement.style.setProperty('--state', { ok: '#1B7A43', now: '#B26A12', soon: '#1D5FB8', block: '#121212', unknown: '#5A5954' }[s]); $('pillT').textContent = conf[1]; $('title').textContent = conf[2]; rich($('msg'), conf[3]); $('badge').innerHTML = conf[4];
     if (s === 'now' && m.until) $('pillT').textContent = L.now + ' · ' + L.until + ' ' + fmt(m.until, true);
     if (s === 'block' && m.until) $('pillT').textContent = L.block + ' · ' + L.until + ' ' + fmt(m.until, true);
     if (s === 'soon') $('pillT').textContent = L.soon + ' · ' + fmt(m.from, true) + (m.until ? ' – ' + fmt(m.until) : '');
     const pause = m.pause || { sync: true, purchases: true, sign_in: true };
     const status = k => {
-      if (s === 'unknown') return ['var(--sub)', '—'];
-      if (s === 'block') return ['var(--red-text)', L.down];
+      if (s === 'unknown') return ['var(--none)', '—'];
+      if (s === 'block') return ['var(--alert)', L.down];
       if (s === 'now') { const p = { sync: pause.sync !== false, buy: pause.purchases !== false, sign: pause.sign_in !== false }[k]; if (p) return ['var(--amber)', L.paused]; if (k === 'learn') return ['var(--green)', L.offline] }
       return ['var(--green)', L.up];
     };
@@ -224,7 +135,6 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
     render();
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; render() };
-  const sky = $('stars'); for (let i = 0; i < 70; i++) { const st = document.createElement('span'); const z = 1 + Math.floor(Math.random() * 3); st.className = 'st'; st.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-delay:${(Math.random() * 3).toFixed(2)}s`; sky.appendChild(st) }
   import('./status-text.mjs').then(m => { TX = m; render() }).catch(() => {});
   // Aperçu dans la console : la page affiche l'état que la console lui envoie, sans rien lire en ligne.
   const apercu = new URLSearchParams(location.search).has('apercu') && window.parent !== window;
@@ -234,5 +144,6 @@ h1 { font: 500 44px/1.04 var(--display); letter-spacing: -.035em; margin: 4px 0 
   } else { render(); load(); setInterval(load, 60000) }
 })();
 </script>
+<script src="contact.js" defer></script>
 </body>
 </html>
