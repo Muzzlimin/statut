@@ -14,7 +14,7 @@
     "android": "1.0.6"
   },
   "notice": {
-    "id": "2026-12-26-android-1-0-6",
+    "id": "2026-12-26-android-1-0-6-pages",
     "until": "2026-12-28T07:47:35Z",
     "icon": "news",
     "below_version": {
@@ -26,8 +26,8 @@
       "en": "Update available"
     },
     "message": {
-      "fr": "Une nouvelle version de Muzzlimin corrige la barre du bas sur Android et ajoute « Approfondir » dans la fiche des mots. Si ce n'est pas déjà fait, mets l'app à jour sur Google Play.",
-      "en": "A new version of Muzzlimin fixes the bottom bar on Android and adds \"Go deeper\" to the word sheet. If you haven't already, update the app on Google Play."
+      "fr": "« Approfondir » dans la fiche des mots, et la barre du bas corrigée sur Android. Si ce n'est pas déjà fait, mets l'app à jour.",
+      "en": "\"Go deeper\" on the word sheet, and the bottom bar fixed on Android. If you haven't already, update the app."
     },
     "link": {
       "label": {
@@ -35,6 +35,34 @@
         "en": "Update"
       },
       "url": "https://play.google.com/store/apps/details?id=com.muzzlimin.app"
-    }
+    },
+    "kicker": {
+      "fr": "Nouvelle version",
+      "en": "New version"
+    },
+    "pages": [
+      {
+        "image": "https://status.muzzlimin.com/img/146bd0e173e90fd4.webp",
+        "title": {
+          "fr": "Approfondir un mot",
+          "en": "Go deeper into a word"
+        },
+        "message": {
+          "fr": "Dans la fiche d'un mot, touche « Approfondir » :\nses autres sens et son origine.",
+          "en": "On a word's sheet, tap \"Go deeper\":\nits other meanings and its origin."
+        }
+      },
+      {
+        "image": "https://status.muzzlimin.com/img/bb84721e4ddf8e37.webp",
+        "title": {
+          "fr": "La barre du bas, corrigée",
+          "en": "The bottom bar, fixed"
+        },
+        "message": {
+          "fr": "Sur Android, le menu ne passe plus sur les boutons du téléphone.\nEt de nombreuses corrections.",
+          "en": "On Android, the menu no longer covers the phone's buttons.\nAnd many fixes."
+        }
+      }
+    ]
   }
 }
