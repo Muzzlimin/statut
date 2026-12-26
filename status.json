@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T04:10:55Z",
+  "updated_at": "2026-12-26T07:47:35Z",
   "maintenance": {
     "active": false,
     "blocking": false
@@ -12,5 +12,29 @@
   "recommended_version": {
     "ios": "1.0.1",
     "android": "1.0.6"
+  },
+  "notice": {
+    "id": "2026-12-26-android-1-0-6",
+    "until": "2026-12-28T07:47:35Z",
+    "icon": "news",
+    "below_version": {
+      "ios": "0.0.1",
+      "android": "1.0.7"
+    },
+    "title": {
+      "fr": "Mise à jour disponible",
+      "en": "Update available"
+    },
+    "message": {
+      "fr": "Une nouvelle version de Muzzlimin corrige la barre du bas sur Android et ajoute « Approfondir » dans la fiche des mots. Si ce n'est pas déjà fait, mets l'app à jour sur Google Play.",
+      "en": "A new version of Muzzlimin fixes the bottom bar on Android and adds \"Go deeper\" to the word sheet. If you haven't already, update the app on Google Play."
+    },
+    "link": {
+      "label": {
+        "fr": "Mettre à jour",
+        "en": "Update"
+      },
+      "url": "https://play.google.com/store/apps/details?id=com.muzzlimin.app"
+    }
   }
 }
