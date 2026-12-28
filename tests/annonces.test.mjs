@@ -36,3 +36,9 @@ test('entrée abîmée : écartée', () => {
   const r = promote(status, p, now);
   assert.equal(r.published, null); assert.equal(r.programme.notices.length, 0);
 });
+
+test('annonce programmée avec un lien de boutique : publiée avec muzzlimin.com/get', () => {
+  const notice = { id: 'z', title: { fr: 'Z' }, link: { label: { fr: 'Mettre à jour' }, url: 'https://play.google.com/store/apps/details?id=com.muzzlimin.app' } };
+  const r = promote({ schema: 1, maintenance: { active: false } }, { schema: 1, notices: [{ at: '2026-01-01T00:00:00Z', notice }] }, new Date('2026-01-02T00:00:00Z'));
+  assert.equal(r.status.notice.link.url, 'https://muzzlimin.com/get');
+});

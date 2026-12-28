@@ -23,6 +23,29 @@ export function appScreen(url) {
 export const webUrl = url => /^https:\/\/[^/\s]+/.test(String(url ?? '').trim());
 export const linkOk = url => webUrl(url) || appScreen(url) !== null;
 
+// Lien vers l'app dans une boutique → muzzlimin.com/get, qui envoie chacun dans la sienne
+// (iPhone et iPad : App Store ; Android : Google Play). Règle du propriétaire, 28/12/2026 :
+// une annonce est vue sur tous les téléphones, jamais de lien direct vers une seule boutique.
+export const GET_URL = 'https://muzzlimin.com/get';
+const STORE_LINKS = [
+  /^(https?:\/\/play\.google\.com\/store\/apps\/details\/?|market:\/\/details\/?)\?([^#]*&)?id=com\.muzzlimin\.app(?![\w.])/i,
+  /^(https?|itms-apps):\/\/(apps|itunes)\.apple\.com\/([^?#]*\/)?id6816266829(?!\d)/i,
+];
+export const toGet = url => { const u = String(url ?? '').trim(); return STORE_LINKS.some(r => r.test(u)) ? GET_URL : u };
+const fixLink = o => o && o.link && typeof o.link.url === 'string' && toGet(o.link.url) !== o.link.url.trim()
+  ? { ...o, link: { ...o.link, url: toGet(o.link.url) } } : o;
+// status.json : maintenance et annonce ; programme.json : chaque annonce prévue. Même objet si rien à corriger.
+export function fixStatus(s) {
+  const maintenance = fixLink(s.maintenance), notice = fixLink(s.notice);
+  return maintenance === s.maintenance && notice === s.notice ? s
+    : { ...s, ...(s.maintenance ? { maintenance } : {}), ...(s.notice ? { notice } : {}) };
+}
+export function fixProgramme(p) {
+  if (!Array.isArray(p.notices)) return p;
+  const notices = p.notices.map(e => { const n = e && fixLink(e.notice); return e && n !== e.notice ? { ...e, notice: n } : e });
+  return notices.some((e, i) => e !== p.notices[i]) ? { ...p, notices } : p;
+}
+
 // Les morceaux d'une ligne : [{ text, bold }].
 function spans(line) {
   const out = [];

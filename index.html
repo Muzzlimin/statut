@@ -75,7 +75,7 @@
     const list = (o && Array.isArray(o.pages) ? o.pages : []).filter(p => p && typeof p === 'object').slice(0, 6)
       .map(p => ({ img: imgUrl(p.image), t: pick(p.title), m: pick(p.message) })).filter(p => p.t || p.m);
     const label = o && o.link && typeof o.link === 'object' ? pick(o.link.label) : '';
-    const url = o && o.link && typeof o.link === 'object' ? httpsUrl(o.link.url) : '';
+    const url = o && o.link && typeof o.link === 'object' ? httpsUrl(TX ? TX.toGet(o.link.url) : o.link.url) : '';
     const hasLink = label && label.length <= 32 && url;
     box.hidden = !list.length && !hasLink; box.setAttribute('aria-label', T[lang].pages);
     pages.innerHTML = ''; dots.innerHTML = '';

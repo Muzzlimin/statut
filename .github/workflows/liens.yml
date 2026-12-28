@@ -1,0 +1,39 @@
+name: Liens des boutiques
+
+on:
+  push:
+    branches: [main]
+    paths: [status.json, programme.json, .github/workflows/liens.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: statut
+  cancel-in-progress: false
+
+jobs:
+  corriger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/liens.mjs
+      - name: Enregistrer et mettre en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- status.json programme.json && exit 0
+          git config user.name "Statut Muzzlimin"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json programme.json
+          git commit -m "Lien de boutique remplacé par muzzlimin.com/get"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
