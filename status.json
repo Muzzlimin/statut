@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T04:08:26Z",
+  "updated_at": "2026-12-28T07:04:43Z",
   "maintenance": {
     "active": false,
     "blocking": false
   },
   "min_version": {
-    "ios": "1.0.7",
+    "ios": "1.1.0",
     "android": "1.1.0"
   },
   "recommended_version": {
-    "ios": "1.0.7",
+    "ios": "1.1.0",
     "android": "1.1.0"
   },
   "notice": {
