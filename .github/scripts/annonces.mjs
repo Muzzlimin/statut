@@ -2,6 +2,7 @@
 // L'app ne connaît pas de date de début pour une annonce : c'est ce script qui la publie au bon moment.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { fixStatus } from '../../status-text.mjs';
 
 const iso = d => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 
@@ -19,7 +20,9 @@ export function promote(status, programme, now = new Date()) {
   const next = { ...programme, notices: rest };
   const pick = due[due.length - 1];
   if (!pick) return { status, programme: next, published: null, changed: true };
-  return { status: { ...status, updated_at: iso(now), notice: pick.notice }, programme: next, published: pick.notice, changed: true };
+  // Le lien vers une boutique devient muzzlimin.com/get (un envoi de ce robot ne lance pas liens.yml).
+  const out = fixStatus({ ...status, updated_at: iso(now), notice: pick.notice });
+  return { status: out, programme: next, published: out.notice, changed: true };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {

@@ -24,6 +24,7 @@ L'application le consulte d'elle-même : à l'ouverture, au retour dans l'app, e
 | 🧾 | `status.json` | L'état actuel, lu par l'application et par la page. |
 | ⏰ | `programme.json` | Les annonces programmées, en attente de leur heure. |
 | 🤖 | `.github/workflows/annonces.yml` | Toutes les 10 minutes, publie dans `status.json` l'annonce dont l'heure est venue (GitHub peut prendre jusqu'à 15 à 30 minutes de retard). |
+| 🏬 | `.github/workflows/liens.yml` | Remplace tout lien direct vers l'App Store ou Google Play par `muzzlimin.com/get`, qui ouvre la bonne boutique. |
 | 🔗 | `CNAME` | L'adresse `status.muzzlimin.com`. |
 
 ### 🧭 Les informations publiées
