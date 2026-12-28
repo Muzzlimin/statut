@@ -1,33 +1,33 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T07:04:43Z",
+  "updated_at": "2026-12-28T12:52:53Z",
   "maintenance": {
     "active": false,
     "blocking": false
   },
   "min_version": {
-    "ios": "1.1.0",
-    "android": "1.1.0"
+    "ios": "1.0.7",
+    "android": "1.0.6"
   },
   "recommended_version": {
     "ios": "1.1.0",
     "android": "1.1.0"
   },
   "notice": {
-    "id": "2026-12-26-android-1-0-6-pages",
-    "until": "2026-12-28T07:47:35Z",
+    "id": "2026-12-28-1-1-0-recitation",
+    "until": "2026-12-30T13:00:00Z",
     "icon": "news",
     "below_version": {
-      "ios": "0.0.1",
-      "android": "1.0.7"
+      "ios": "1.1.0",
+      "android": "1.1.0"
     },
     "title": {
       "fr": "Mise à jour disponible",
       "en": "Update available"
     },
     "message": {
-      "fr": "« Approfondir » dans la fiche des mots, et la barre du bas corrigée sur Android. Si ce n'est pas déjà fait, mets l'app à jour.",
-      "en": "\"Go deeper\" on the word sheet, and the bottom bar fixed on Android. If you haven't already, update the app."
+      "fr": "La récitation au micro arrive dans Muzzlimin. Mets l'app à jour pour en profiter.",
+      "en": "Reciting with the mic is now in Muzzlimin. Update the app to use it."
     },
     "link": {
       "label": {
@@ -42,25 +42,36 @@
     },
     "pages": [
       {
-        "image": "https://status.muzzlimin.com/img/146bd0e173e90fd4.webp",
+        "image": "https://status.muzzlimin.com/img/ee76c5ed9cfc858a.webp",
         "title": {
-          "fr": "Approfondir un mot",
-          "en": "Go deeper into a word"
+          "fr": "Récite, l'app t'écoute",
+          "en": "Recite, the app listens"
         },
         "message": {
-          "fr": "Dans la fiche d'un mot, touche « Approfondir » :\nses autres sens et son origine.",
-          "en": "On a word's sheet, tap \"Go deeper\":\nits other meanings and its origin."
+          "fr": "Touche le micro dans le Coran : l'app suit chaque mot\net te dit quoi reprendre. Ta voix reste sur ton téléphone.",
+          "en": "Tap the mic in the Quran: the app follows every word\nand tells you what to repeat. Your voice stays on your phone."
         }
       },
       {
-        "image": "https://status.muzzlimin.com/img/bb84721e4ddf8e37.webp",
+        "image": "https://status.muzzlimin.com/img/7af9a4ef65335bf5.webp",
         "title": {
-          "fr": "La barre du bas, corrigée",
-          "en": "The bottom bar, fixed"
+          "fr": "Un Accueil qui te guide",
+          "en": "A Home that guides you"
         },
         "message": {
-          "fr": "Sur Android, le menu ne passe plus sur les boutons du téléphone.\nEt de nombreuses corrections.",
-          "en": "On Android, the menu no longer covers the phone's buttons.\nAnd many fixes."
+          "fr": "Le chemin des mots te montre la suite,\net la basmala s'éclaire quand tu apprends à lire.",
+          "en": "The path of words shows you what's next,\nand the basmala lights up as you learn to read."
+        }
+      },
+      {
+        "image": "https://status.muzzlimin.com/img/7790a8e69cb00087.webp",
+        "title": {
+          "fr": "Tu connais déjà ces mots ?",
+          "en": "Already know these words?"
+        },
+        "message": {
+          "fr": "Dans les listes de mots, indique en un geste\nceux que tu connais déjà.",
+          "en": "In the word lists, mark the ones\nyou already know in one tap."
         }
       }
     ]
