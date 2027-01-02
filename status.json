@@ -1,77 +1,66 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T15:22:28Z",
+  "updated_at": "2027-01-02T17:04:02Z",
   "maintenance": {
     "active": false,
     "blocking": false
   },
   "min_version": {
-    "ios": "1.1.0",
-    "android": "1.1.0"
+    "ios": "1.2.0",
+    "android": "1.2.0"
   },
   "recommended_version": {
-    "ios": "1.1.0",
-    "android": "1.1.0"
+    "ios": "1.2.0",
+    "android": "1.2.0"
   },
   "notice": {
-    "id": "2026-12-28-1-1-0-recitation",
-    "until": "2026-12-30T13:00:00Z",
+    "id": "2027-01-02-1-2-0-nouveautes",
+    "until": "2027-01-09T12:00:00Z",
     "icon": "news",
-    "below_version": {
-      "ios": "1.1.0",
-      "android": "1.1.0"
-    },
     "title": {
-      "fr": "Mise à jour disponible",
-      "en": "Update available"
+      "fr": "Quoi de neuf dans la 1.2.0",
+      "en": "What's new in 1.2.0"
     },
     "message": {
-      "fr": "La récitation au micro arrive dans Muzzlimin. Mets l'app à jour pour en profiter.",
-      "en": "Reciting with the mic is now in Muzzlimin. Update the app to use it."
-    },
-    "link": {
-      "label": {
-        "fr": "Mettre à jour",
-        "en": "Update"
-      },
-      "url": "https://muzzlimin.com/get"
+      "fr": "Réécoute ta récitation, écoute en plein écran et choisis ton fond.",
+      "en": "Listen back to your recitation, listen in full screen and choose your background."
     },
     "kicker": {
-      "fr": "Nouvelle version",
-      "en": "New version"
+      "fr": "Version 1.2.0",
+      "en": "Version 1.2.0"
     },
     "pages": [
       {
-        "image": "https://status.muzzlimin.com/img/ee76c5ed9cfc858a.webp",
+        "image": "https://status.muzzlimin.com/img/013a495568398936.webp",
         "title": {
-          "fr": "Récite, l'app t'écoute",
-          "en": "Recite, the app listens"
+          "fr": "Réécoute ta récitation",
+          "en": "Listen back to your recitation"
         },
         "message": {
-          "fr": "Touche le micro dans le Coran : l'app suit chaque mot\net te dit quoi reprendre. Ta voix reste sur ton téléphone.",
-          "en": "Tap the mic in the Quran: the app follows every word\nand tells you what to repeat. Your voice stays on your phone."
+          "fr": "Au bilan, réécoute ta voix mot à mot, à côté du récitateur.\nPuis garde-la ou envoie-la si tu veux.",
+          "en": "In the summary, hear yourself word by word, next to the reciter.\nThen keep it or send it if you like."
         }
       },
       {
-        "image": "https://status.muzzlimin.com/img/7af9a4ef65335bf5.webp",
+        "image": "https://status.muzzlimin.com/img/ae5c6154e7f09c4f.webp",
         "title": {
-          "fr": "Un Accueil qui te guide",
-          "en": "A Home that guides you"
+          "fr": "Écoute en plein écran",
+          "en": "Full-screen listening"
         },
         "message": {
-          "fr": "Le chemin des mots te montre la suite,\net la basmala s'éclaire quand tu apprends à lire.",
-          "en": "The path of words shows you what's next,\nand the basmala lights up as you learn to read."
+          "fr": "Un verset à la fois, qui monte en douceur,\nsur le fond de ton choix.",
+          "en": "One verse at a time, gliding up smoothly,\non the background of your choice."
         }
       },
       {
-        "image": "https://status.muzzlimin.com/img/7790a8e69cb00087.webp",
+        "image": "https://status.muzzlimin.com/img/edb2ef9553223672.webp",
         "title": {
-          "fr": "Tu connais déjà ces mots ?",
-          "en": "Already know these words?"
+          "fr": "Choisis ton fond",
+          "en": "Choose your background"
         },
         "message": {
-          "fr": "Dans les listes de mots, indique en un geste\nceux que tu connais déjà.",
-          "en": "In the word lists, mark the ones\nyou already know in one tap."
+          "fr": "Papier, parchemin, soie ou paysages animés :\nle Coran comme tu aimes le lire.",
+          "en": "Paper, parchment, silk or animated landscapes:\nthe Quran the way you like to read it."
         }
       }
     ]
